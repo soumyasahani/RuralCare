@@ -1,0 +1,544 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef4f8;
+    color: #172033;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #0f172a, #164e63);
+    color: white;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 5px 0 0;
+    opacity: 0.8;
+}
+
+header::after {
+    content: "● SYSTEM ONLINE";
+    background: #14532d;
+    color: #86efac;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #dbe4ea;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #0f172a;
+    font-size: 19px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #475569;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+/* NETWORK */
+
+#network {
+    height: 350px;
+    position: relative;
+
+    background:
+        linear-gradient(#e2e8f0 1px, transparent 1px),
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+
+    background-size: 35px 35px;
+
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    overflow: hidden;
+}
+
+/* ROAD LINES */
+
+#network::before {
+    content: "";
+    position: absolute;
+
+    left: 17%;
+    top: 48%;
+
+    width: 65%;
+    height: 3px;
+
+    background: #94a3b8;
+
+    transform: rotate(-12deg);
+}
+
+#network::after {
+    content: "";
+    position: absolute;
+
+    left: 17%;
+    top: 48%;
+
+    width: 65%;
+    height: 3px;
+
+    background: #94a3b8;
+
+    transform: rotate(12deg);
+}
+
+/* NODES */
+
+.node {
+    position: absolute;
+
+    z-index: 2;
+
+    min-width: 60px;
+    padding: 13px 10px;
+
+    text-align: center;
+
+    background: white;
+
+    border: 3px solid #2563eb;
+
+    border-radius: 50%;
+
+    font-weight: bold;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.node-h1,
+.node-h2 {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.node-a,
+.node-b,
+.node-c,
+.node-d {
+    background: #eff6ff;
+}
+
+/* POSITIONS */
+
+.node-a {
+    left: 8%;
+    top: 43%;
+}
+
+.node-b {
+    left: 35%;
+    top: 15%;
+}
+
+.node-c {
+    left: 35%;
+    top: 70%;
+}
+
+.node-d {
+    left: 62%;
+    top: 43%;
+}
+
+.node-h1 {
+    right: 7%;
+    top: 15%;
+}
+
+.node-h2 {
+    right: 7%;
+    bottom: 12%;
+}
+
+/* RESULT */
+
+#result {
+    line-height: 1.8;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+/* AMBULANCE */
+
+.ambulance {
+    padding: 13px;
+    margin: 8px 0;
+
+    border-radius: 9px;
+
+    background: #ecfdf5;
+    border-left: 5px solid #22c55e;
+
+    font-size: 14px;
+}
+
+.ambulance.busy {
+    background: #fef2f2;
+    border-left-color: #ef4444;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+
+    header {
+        display: block;
+    }
+
+    header::after {
+        display: inline-block;
+        margin-top: 15px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+.stats {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #dbe4ea;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    color: #2563eb;
+}
+
+.stat span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.road-controls {
+    margin-top: 15px;
+    padding: 15px;
+
+    background: #f8fafc;
+    border: 1px solid #dbe4ea;
+    border-radius: 10px;
+}
+
+.road-controls h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.road-controls p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.danger-btn,
+.reset-btn {
+    width: auto;
+    margin-top: 8px;
+    margin-right: 8px;
+    padding: 10px 15px;
+}
+
+.danger-btn {
+    background: #dc2626;
+}
+
+.reset-btn {
+    background: #475569;
+}
+
+.danger-btn:hover {
+    background: #b91c1c;
+}
+/* ==========================================
+   PROFESSIONAL ROAD NETWORK
+   ========================================== */
+
+.network-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.network-header {
+    padding: 22px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.network-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.network-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.network-live {
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: #ecfdf5;
+    color: #15803d;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.network-map {
+    padding: 20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #f8fafc 0%,
+            #eef4f8 100%
+        );
+}
+
+.network-map svg {
+    width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+
+/* ROADS */
+
+.road {
+    stroke: #94a3b8;
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+
+/* NODE CIRCLES */
+
+.map-node circle {
+    fill: white;
+    stroke-width: 4;
+}
+
+.map-node text {
+    text-anchor: middle;
+
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+
+/* VILLAGES */
+
+.village circle {
+    stroke: #2563eb;
+    fill: #eff6ff;
+}
+
+.village text {
+    fill: #1d4ed8;
+}
+
+
+/* JUNCTION */
+
+.junction circle {
+    stroke: #7c3aed;
+    fill: #f5f3ff;
+}
+
+.junction text {
+    fill: #6d28d9;
+}
+
+
+/* HOSPITALS */
+
+.hospital circle {
+    stroke: #16a34a;
+    fill: #f0fdf4;
+}
+
+.hospital text {
+    fill: #15803d;
+}
+
+
+/* NODE LABEL */
+
+.map-node .node-label {
+    font-size: 13px;
+    font-weight: normal;
+    fill: #475569;
+}
+
+
+/* ROAD WEIGHTS */
+
+.weight text {
+    text-anchor: middle;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    fill: #334155;
+
+    background: white;
+}
+
+
+/* LEGEND */
+
+.network-legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 14px;
+
+    border-top: 1px solid #e2e8f0;
+
+    background: white;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+.network-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.village-dot {
+    background: #2563eb;
+}
+
+.hospital-dot {
+    background: #16a34a;
+}
+
+.legend-line {
+    width: 22px;
+    height: 3px;
+    background: #94a3b8;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .network-legend {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

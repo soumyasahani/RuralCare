@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RuralCare - Emergency Dispatch</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🚑 RuralCare</h1>
+        <p>Rural Healthcare Emergency Dispatch System</p>
+    </header>
+
+    <main>
+        <div class="stats">
+
+    <div class="stat">
+        <strong>3</strong>
+        <span>Ambulances</span>
+    </div>
+
+    <div class="stat">
+        <strong>2</strong>
+        <span>Hospitals</span>
+    </div>
+
+    <div class="stat">
+        <strong>6</strong>
+        <span>Road Nodes</span>
+    </div>
+
+    <div class="stat">
+        <strong>LIVE</strong>
+        <span>Dispatch System</span>
+    </div>
+
+</div>
+<div class="road-controls">
+
+    <h3>🚧 Road Conditions</h3>
+
+    <p id="roadStatus">
+        All major roads are currently operational.
+    </p>
+
+    <button id="blockRoadBtn" class="danger-btn">
+        🚧 Simulate Road Blockage
+    </button>
+
+    <button id="resetRoadBtn" class="reset-btn">
+        🔄 Restore Roads
+    </button>
+
+</div>
+
+        <!-- Emergency Form -->
+        <section class="card">
+
+            <h2>🚨 Create Emergency</h2>
+
+            <label>Patient Location</label>
+
+            <select id="location">
+                <option value="A">Village A</option>
+                <option value="B">Village B</option>
+                <option value="C">Village C</option>
+                <option value="D">Village D</option>
+            </select>
+
+
+            <label>Emergency Type</label>
+
+            <select id="emergency">
+                <option value="General">General</option>
+                <option value="Cardiac">Cardiac</option>
+                <option value="Trauma">Trauma</option>
+            </select>
+
+
+            <label>Priority</label>
+
+            <select id="priority">
+
+                <option value="1">
+                    Critical
+                </option>
+
+                <option value="2">
+                    Urgent
+                </option>
+
+                <option value="3">
+                    Normal
+                </option>
+
+            </select>
+
+
+            <button id="dispatchBtn">
+                🚑 Dispatch Ambulance
+            </button>
+
+        </section>
+
+
+        <!-- Network -->
+         <div class="card network-card">
+
+    <div class="network-header">
+        <div>
+            <h2>Rural Road Network</h2>
+            <p>Weighted graph • Live routing network</p>
+        </div>
+
+        <span class="network-live">● LIVE</span>
+    </div>
+
+    <div class="network-map">
+
+        <svg viewBox="0 0 900 430"
+             preserveAspectRatio="xMidYMid meet">
+
+            <!-- ROAD CONNECTIONS -->
+
+            <line class="road" x1="120" y1="215" x2="320" y2="100"/>
+            <line class="road" x1="120" y1="215" x2="320" y2="330"/>
+
+            <line class="road" x1="320" y1="100" x2="560" y2="215"/>
+            <line class="road" x1="320" y1="330" x2="560" y2="215"/>
+
+            <line class="road" x1="320" y1="100" x2="320" y2="330"/>
+
+            <line class="road" x1="560" y1="215" x2="780" y2="100"/>
+            <line class="road" x1="560" y1="215" x2="780" y2="330"/>
+
+
+            <!-- WEIGHTS -->
+
+            <g class="weight">
+                <text x="205" y="145">5 min</text>
+            </g>
+
+            <g class="weight">
+                <text x="205" y="285">6 min</text>
+            </g>
+
+            <g class="weight">
+                <text x="430" y="145">3 min</text>
+            </g>
+
+            <g class="weight">
+                <text x="430" y="290">4 min</text>
+            </g>
+
+            <g class="weight">
+                <text x="335" y="220">2 min</text>
+            </g>
+
+            <g class="weight">
+                <text x="665" y="145">4 min</text>
+            </g>
+
+            <g class="weight">
+                <text x="665" y="290">5 min</text>
+            </g>
+
+
+            <!-- VILLAGE A -->
+
+            <g class="map-node village" transform="translate(120,215)">
+                <circle r="34"></circle>
+                <text y="-2">A</text>
+                <text class="node-label" y="52">Village A</text>
+            </g>
+
+
+            <!-- VILLAGE B -->
+
+            <g class="map-node village" transform="translate(320,100)">
+                <circle r="34"></circle>
+                <text y="-2">B</text>
+                <text class="node-label" y="52">Village B</text>
+            </g>
+
+
+            <!-- VILLAGE C -->
+
+            <g class="map-node village" transform="translate(320,330)">
+                <circle r="34"></circle>
+                <text y="-2">C</text>
+                <text class="node-label" y="52">Village C</text>
+            </g>
+
+
+            <!-- JUNCTION D -->
+
+            <g class="map-node junction" transform="translate(560,215)">
+                <circle r="34"></circle>
+                <text y="-2">D</text>
+                <text class="node-label" y="52">Junction D</text>
+            </g>
+
+
+            <!-- HOSPITAL 1 -->
+
+            <g class="map-node hospital" transform="translate(780,100)">
+                <circle r="34"></circle>
+                <text y="-2">H1</text>
+                <text class="node-label" y="52">Hospital 1</text>
+            </g>
+
+
+            <!-- HOSPITAL 2 -->
+
+            <g class="map-node hospital" transform="translate(780,330)">
+                <circle r="34"></circle>
+                <text y="-2">H2</text>
+                <text class="node-label" y="52">Hospital 2</text>
+            </g>
+
+        </svg>
+
+
+        <!-- LEGEND -->
+
+        <div class="network-legend">
+
+            <span>
+                <i class="legend-dot village-dot"></i>
+                Village
+            </span>
+
+            <span>
+                <i class="legend-dot hospital-dot"></i>
+                Hospital
+            </span>
+
+            <span>
+                <i class="legend-line"></i>
+                Road
+            </span>
+
+            <span>
+                <strong>Weight</strong> = travel time
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+        
+
+
+        <!-- Dispatch Result -->
+        <section class="card">
+
+            <h2>📋 Dispatch Status</h2>
+
+            <div id="result">
+
+                <p>
+                    No emergency dispatched.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Ambulances -->
+        <section class="card">
+
+            <h2>🚑 Ambulances</h2>
+
+            <div id="ambulances">
+
+                <div class="ambulance">
+                    A1 — Village A — Available
+                </div>
+
+                <div class="ambulance">
+                    A2 — Village C — Available
+                </div>
+
+                <div class="ambulance busy">
+                    A3 — Village B — Busy
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
